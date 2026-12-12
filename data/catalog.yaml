@@ -1,0 +1,237 @@
+# Recipe catalog: ingredients with unit graphs, sub-recipes with batch outputs, and menu items.
+# Quantities are edible-portion (EP) quantities. Trim yield turns EP into as-purchased (AP).
+# The chipotle dressing card lists 2 qt of mayonnaise per batch.
+
+ingredients:
+  - {name: chicken_breast, group: protein, recipe_unit: oz, pack: {qty: 40, unit: lb}, case_cost: 96.00, count_unit: lb, trim_yield: 1.0}
+  - {name: steak_flank, group: protein, recipe_unit: oz, pack: {qty: 20, unit: lb}, case_cost: 160.00, count_unit: lb, trim_yield: 0.88}
+  - {name: shrimp, group: protein, recipe_unit: oz, pack: {qty: 10, unit: lb}, case_cost: 118.00, count_unit: lb, trim_yield: 1.0}
+  - {name: tofu, group: protein, recipe_unit: oz, pack: {qty: 36, unit: lb}, case_cost: 57.00, count_unit: lb, trim_yield: 0.95}
+  - {name: black_beans, group: dry, recipe_unit: oz, pack: {qty: 648, unit: oz}, case_cost: 28.00, count_unit: lb, trim_yield: 1.0}
+  - {name: long_grain_rice, group: dry, recipe_unit: oz, pack: {qty: 50, unit: lb}, case_cost: 38.00, count_unit: lb, trim_yield: 1.0}
+  - {name: corn_kernels, group: dry, recipe_unit: oz, pack: {qty: 30, unit: lb}, case_cost: 38.00, count_unit: lb, trim_yield: 1.0}
+  - {name: tortilla_chips, group: dry, recipe_unit: oz, pack: {qty: 24, unit: lb}, case_cost: 41.00, count_unit: lb, trim_yield: 1.0}
+  - {name: flour_tortilla, group: dry, recipe_unit: each, pack: {qty: 144, unit: each}, case_cost: 36.00, count_unit: case, trim_yield: 1.0}
+  - {name: taco_seasoning, group: dry, recipe_unit: oz, pack: {qty: 25, unit: lb}, case_cost: 96.00, count_unit: lb, trim_yield: 1.0}
+  - {name: avocado, group: produce, recipe_unit: oz, pack: {qty: 48, unit: each}, case_cost: 62.00, count_unit: case, trim_yield: 0.65, bridge: {piece_oz: 7.0}}
+  - {name: romaine, group: produce, recipe_unit: oz, pack: {qty: 24, unit: each}, case_cost: 34.00, count_unit: case, trim_yield: 0.85, bridge: {piece_oz: 14.0}}
+  - {name: roma_tomato, group: produce, recipe_unit: oz, pack: {qty: 25, unit: lb}, case_cost: 31.00, count_unit: lb, trim_yield: 0.90}
+  - {name: red_onion, group: produce, recipe_unit: oz, pack: {qty: 50, unit: lb}, case_cost: 29.00, count_unit: lb, trim_yield: 0.90}
+  - {name: cilantro, group: produce, recipe_unit: oz, pack: {qty: 30, unit: each}, case_cost: 27.00, count_unit: each, trim_yield: 0.80, bridge: {piece_oz: 3.0}}
+  - {name: jalapeno, group: produce, recipe_unit: oz, pack: {qty: 10, unit: lb}, case_cost: 24.00, count_unit: lb, trim_yield: 0.88}
+  - {name: lime, group: produce, recipe_unit: each, pack: {qty: 200, unit: each}, case_cost: 38.00, count_unit: each, trim_yield: 1.0}
+  - {name: cheddar_shredded, group: dairy, recipe_unit: oz, pack: {qty: 20, unit: lb}, case_cost: 68.00, count_unit: lb, trim_yield: 1.0}
+  - {name: pepper_jack_shredded, group: dairy, recipe_unit: oz, pack: {qty: 20, unit: lb}, case_cost: 74.00, count_unit: lb, trim_yield: 1.0}
+  - {name: sour_cream, group: dairy, recipe_unit: oz, pack: {qty: 30, unit: lb}, case_cost: 52.00, count_unit: lb, trim_yield: 1.0}
+  - {name: mayonnaise, group: sauce, recipe_unit: floz, pack: {qty: 4, unit: gal}, case_cost: 54.00, count_unit: gal, trim_yield: 1.0}
+  - {name: chipotle_adobo, group: sauce, recipe_unit: oz, pack: {qty: 40, unit: lb}, case_cost: 72.00, count_unit: lb, trim_yield: 1.0}
+  - {name: white_vinegar, group: sauce, recipe_unit: floz, pack: {qty: 4, unit: gal}, case_cost: 19.00, count_unit: gal, trim_yield: 1.0}
+  - {name: canola_oil, group: sauce, recipe_unit: floz, pack: {qty: 35, unit: lb}, case_cost: 52.00, count_unit: lb, trim_yield: 1.0, bridge: {density_g_ml: 0.92}}
+
+subrecipes:
+  - name: grilled_chicken
+    output: {qty: 7.2, unit: lb}
+    lines:
+      - {ingredient: chicken_breast, qty: 10, unit: lb}
+      - {ingredient: canola_oil, qty: 8, unit: floz}
+      - {ingredient: taco_seasoning, qty: 4, unit: oz}
+  - name: cilantro_rice
+    output: {qty: 14, unit: lb}
+    lines:
+      - {ingredient: long_grain_rice, qty: 5, unit: lb}
+      - {ingredient: cilantro, qty: 6, unit: oz}
+      - {ingredient: lime, qty: 10, unit: each}
+      - {ingredient: canola_oil, qty: 6, unit: floz}
+  - name: salsa
+    output: {qty: 1.3, unit: gal}
+    lines:
+      - {ingredient: roma_tomato, qty: 10, unit: lb}
+      - {ingredient: red_onion, qty: 24, unit: oz}
+      - {ingredient: jalapeno, qty: 8, unit: oz}
+      - {ingredient: cilantro, qty: 4, unit: oz}
+      - {ingredient: lime, qty: 8, unit: each}
+  - name: chipotle_dressing
+    output: {qty: 3, unit: qt}
+    lines:
+      - {ingredient: mayonnaise, qty: 2, unit: qt}
+      - {ingredient: sour_cream, qty: 24, unit: oz}
+      - {ingredient: chipotle_adobo, qty: 12, unit: oz}
+      - {ingredient: lime, qty: 6, unit: each}
+      - {ingredient: white_vinegar, qty: 4, unit: floz}
+  - name: pickled_onions
+    output: {qty: 7, unit: lb}
+    lines:
+      - {ingredient: red_onion, qty: 5, unit: lb}
+      - {ingredient: white_vinegar, qty: 1, unit: qt}
+
+items:
+  - name: chicken_burrito_bowl
+    price: 8.75
+    base_sales: 1900
+    direct:
+      - {ingredient: black_beans, qty: 3, unit: oz}
+      - {ingredient: cheddar_shredded, qty: 1, unit: oz}
+      - {ingredient: romaine, qty: 1.5, unit: oz}
+    subs:
+      - {subrecipe: grilled_chicken, qty: 5, unit: oz}
+      - {subrecipe: cilantro_rice, qty: 5, unit: oz}
+      - {subrecipe: salsa, qty: 2, unit: floz}
+      - {subrecipe: chipotle_dressing, qty: 1, unit: floz}
+  - name: steak_burrito_bowl
+    price: 12.50
+    base_sales: 1100
+    direct:
+      - {ingredient: steak_flank, qty: 4.5, unit: oz}
+      - {ingredient: black_beans, qty: 3, unit: oz}
+      - {ingredient: cheddar_shredded, qty: 1, unit: oz}
+      - {ingredient: romaine, qty: 1.5, unit: oz}
+    subs:
+      - {subrecipe: cilantro_rice, qty: 5, unit: oz}
+      - {subrecipe: salsa, qty: 2, unit: floz}
+      - {subrecipe: chipotle_dressing, qty: 1, unit: floz}
+  - name: shrimp_taco_plate
+    price: 14.75
+    base_sales: 650
+    direct:
+      - {ingredient: shrimp, qty: 4, unit: oz}
+      - {ingredient: flour_tortilla, qty: 3, unit: each}
+      - {ingredient: romaine, qty: 1, unit: oz}
+      - {ingredient: avocado, qty: 0.6, unit: oz}
+    subs:
+      - {subrecipe: salsa, qty: 2, unit: floz}
+      - {subrecipe: pickled_onions, qty: 0.5, unit: oz}
+      - {subrecipe: chipotle_dressing, qty: 1.5, unit: floz}
+  - name: chicken_burrito
+    price: 8.25
+    base_sales: 1700
+    direct:
+      - {ingredient: flour_tortilla, qty: 1, unit: each}
+      - {ingredient: black_beans, qty: 2, unit: oz}
+      - {ingredient: cheddar_shredded, qty: 1.5, unit: oz}
+      - {ingredient: sour_cream, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: grilled_chicken, qty: 4, unit: oz}
+      - {subrecipe: cilantro_rice, qty: 4, unit: oz}
+      - {subrecipe: salsa, qty: 1.5, unit: floz}
+  - name: steak_burrito
+    price: 11.25
+    base_sales: 1000
+    direct:
+      - {ingredient: steak_flank, qty: 4, unit: oz}
+      - {ingredient: flour_tortilla, qty: 1, unit: each}
+      - {ingredient: black_beans, qty: 2, unit: oz}
+      - {ingredient: cheddar_shredded, qty: 1.5, unit: oz}
+      - {ingredient: sour_cream, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: cilantro_rice, qty: 4, unit: oz}
+      - {subrecipe: salsa, qty: 1.5, unit: floz}
+  - name: veggie_burrito
+    price: 7.25
+    base_sales: 500
+    direct:
+      - {ingredient: tofu, qty: 3, unit: oz}
+      - {ingredient: flour_tortilla, qty: 1, unit: each}
+      - {ingredient: black_beans, qty: 3, unit: oz}
+      - {ingredient: corn_kernels, qty: 2, unit: oz}
+      - {ingredient: pepper_jack_shredded, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: cilantro_rice, qty: 4, unit: oz}
+      - {subrecipe: salsa, qty: 2, unit: floz}
+  - name: chicken_quesadilla
+    price: 9.50
+    base_sales: 800
+    direct:
+      - {ingredient: flour_tortilla, qty: 2, unit: each}
+      - {ingredient: cheddar_shredded, qty: 2, unit: oz}
+      - {ingredient: pepper_jack_shredded, qty: 1.5, unit: oz}
+      - {ingredient: sour_cream, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: grilled_chicken, qty: 4, unit: oz}
+      - {subrecipe: salsa, qty: 2, unit: floz}
+  - name: steak_quesadilla
+    price: 12.75
+    base_sales: 450
+    direct:
+      - {ingredient: steak_flank, qty: 4, unit: oz}
+      - {ingredient: flour_tortilla, qty: 2, unit: each}
+      - {ingredient: pepper_jack_shredded, qty: 3, unit: oz}
+      - {ingredient: sour_cream, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: salsa, qty: 2, unit: floz}
+  - name: chicken_tacos
+    price: 8.50
+    base_sales: 1300
+    direct:
+      - {ingredient: flour_tortilla, qty: 3, unit: each}
+      - {ingredient: cilantro, qty: 0.2, unit: oz}
+      - {ingredient: lime, qty: 1, unit: each}
+      - {ingredient: avocado, qty: 0.4, unit: oz}
+    subs:
+      - {subrecipe: grilled_chicken, qty: 3, unit: oz}
+      - {subrecipe: pickled_onions, qty: 1, unit: oz}
+      - {subrecipe: chipotle_dressing, qty: 1.5, unit: floz}
+  - name: steak_tacos
+    price: 9.75
+    base_sales: 750
+    direct:
+      - {ingredient: steak_flank, qty: 3, unit: oz}
+      - {ingredient: flour_tortilla, qty: 3, unit: each}
+      - {ingredient: cilantro, qty: 0.2, unit: oz}
+      - {ingredient: lime, qty: 1, unit: each}
+    subs:
+      - {subrecipe: pickled_onions, qty: 1, unit: oz}
+      - {subrecipe: chipotle_dressing, qty: 1.5, unit: floz}
+  - name: chicken_salad
+    price: 9.25
+    base_sales: 900
+    direct:
+      - {ingredient: romaine, qty: 4, unit: oz}
+      - {ingredient: roma_tomato, qty: 1.5, unit: oz}
+      - {ingredient: red_onion, qty: 0.5, unit: oz}
+      - {ingredient: corn_kernels, qty: 1.5, unit: oz}
+      - {ingredient: cheddar_shredded, qty: 1, unit: oz}
+      - {ingredient: avocado, qty: 0.5, unit: oz}
+    subs:
+      - {subrecipe: grilled_chicken, qty: 4.5, unit: oz}
+      - {subrecipe: chipotle_dressing, qty: 2, unit: floz}
+  - name: steak_salad
+    price: 11.50
+    base_sales: 400
+    direct:
+      - {ingredient: steak_flank, qty: 4, unit: oz}
+      - {ingredient: romaine, qty: 4, unit: oz}
+      - {ingredient: roma_tomato, qty: 1.5, unit: oz}
+      - {ingredient: red_onion, qty: 0.5, unit: oz}
+      - {ingredient: black_beans, qty: 1.5, unit: oz}
+      - {ingredient: pepper_jack_shredded, qty: 1, unit: oz}
+    subs:
+      - {subrecipe: chipotle_dressing, qty: 2, unit: floz}
+  - name: chips_and_salsa
+    price: 4.00
+    base_sales: 1500
+    direct:
+      - {ingredient: tortilla_chips, qty: 3, unit: oz}
+    subs:
+      - {subrecipe: salsa, qty: 4, unit: floz}
+  - name: queso_chips
+    price: 3.75
+    base_sales: 600
+    direct:
+      - {ingredient: tortilla_chips, qty: 3, unit: oz}
+      - {ingredient: pepper_jack_shredded, qty: 3, unit: oz}
+      - {ingredient: jalapeno, qty: 0.5, unit: oz}
+      - {ingredient: sour_cream, qty: 0.5, unit: oz}
+  - name: kids_cheese_quesadilla
+    price: 4.75
+    base_sales: 700
+    direct:
+      - {ingredient: flour_tortilla, qty: 1, unit: each}
+      - {ingredient: cheddar_shredded, qty: 2, unit: oz}
+      - {ingredient: pepper_jack_shredded, qty: 1, unit: oz}
+  - name: side_rice_and_beans
+    price: 4.50
+    base_sales: 1200
+    direct:
+      - {ingredient: black_beans, qty: 4, unit: oz}
+    subs:
+      - {subrecipe: cilantro_rice, qty: 4, unit: oz}

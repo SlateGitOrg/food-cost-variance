@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "food_cost_variance"
+version = "0.1.0"
+description = "Actual-versus-theoretical food cost in live-formula Excel with yield-aware recipe explosion and a variance classifier."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "food-cost-variance contributors" }]
+dependencies = [
+  "openpyxl>=3.1",
+  "formulas>=1.2",
+  "pandas>=2.2",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+food-cost-variance = "food_cost_variance.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/food_cost_variance"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
